@@ -32,8 +32,9 @@ plugins:
         Sets the destination path the JSONL files are written to, relative
         to the project root.
 
-        The directory needs to exist already, it will not be created
-        automatically.
+        The target creates the destination directory when it writes the
+        first record. Use a path such as `~/exports` to write under the
+        current user's home directory.
 
         To write JSONL files to the project root, set an empty string (`""`).
     - name: do_timestamp_file
