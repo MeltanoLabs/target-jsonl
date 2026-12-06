@@ -53,7 +53,7 @@ The data by default will be written to a file called `exchange_rate-{timestamp}.
 
 Here is a brief description of the optional config keys
 
-`destination_path` - Specifies where to write the resulting `.jsonl` file to. By default, the file gets written in your working directory.
+`destination_path` - Specifies where to write the resulting `.jsonl` file to. Omit the setting or set it to an empty string or `null` to write in your working directory.
 
 `custom_name` - Specifies a custom name for the filename, instead of the stream name (i.e. `{custom_name}-{timestamp}.jsonl`, asumming `do_timestamp_file` is `true`). By default, the stream name will be used.
 
