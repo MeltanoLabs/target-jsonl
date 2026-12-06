@@ -29,7 +29,9 @@ def persist_messages(
     messages,
     destination_path,
     custom_name=None,
-    do_timestamp_file=True
+    do_timestamp_file=True,
+    *,
+    on_state=None
 ):
     state = None
     schemas = {}
@@ -70,6 +72,8 @@ def persist_messages(
         elif message_type == 'STATE':
             logger.debug('Setting state to {}'.format(o['value']))
             state = o['value']
+            if on_state is not None:
+                on_state(state)
         elif message_type == 'SCHEMA':
             stream = o['stream']
             schemas[stream] = o['schema']
@@ -94,14 +98,13 @@ def main():
         config = {}
 
     input_messages = io.TextIOWrapper(sys.stdin.buffer, encoding='utf-8')
-    state = persist_messages(
+    persist_messages(
         input_messages,
         config.get('destination_path', ''),
         config.get('custom_name', ''),
-        config.get('do_timestamp_file', True)
+        config.get('do_timestamp_file', True),
+        on_state=emit_state
     )
-
-    emit_state(state)
     logger.debug("Exiting normally")
 
 
