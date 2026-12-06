@@ -60,7 +60,7 @@ def persist_messages(
 
             filename = (custom_name or o['stream']) + timestamp_file_part + '.jsonl'
             if destination_path:
-                Path(destination_path).mkdir(parents=True, exist_ok=True)
+                Path(os.path.expanduser(destination_path)).mkdir(parents=True, exist_ok=True)
             filename = os.path.expanduser(os.path.join(destination_path, filename))
 
             with open(filename, 'a', encoding='utf-8') as json_file:
