@@ -31,6 +31,9 @@ def persist_messages(
     custom_name=None,
     do_timestamp_file=True
 ):
+    if destination_path is None:
+        destination_path = ''
+
     state = None
     schemas = {}
     key_properties = {}
